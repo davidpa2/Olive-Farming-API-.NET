@@ -16,6 +16,7 @@ public class FarmingDbContext: DbContext
     public DbSet<User> Users { get; set; }
     public DbSet<Plot> Plots { get; set; }
     public DbSet<PhytosanitaryTreatment> PhytosanitaryTreatments { get; set; }
+    public DbSet<OliveTicket> OliveTicket { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
