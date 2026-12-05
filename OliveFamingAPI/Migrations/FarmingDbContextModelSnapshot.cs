@@ -22,6 +22,59 @@ namespace OliveFamingAPI.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("OliveFarmingAPI.Models.OliveTicket", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<double>("AcidityPercentage")
+                        .HasColumnType("float");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<double>("Efficiency")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Grease")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Kilograms")
+                        .HasColumnType("float");
+
+                    b.Property<int>("OliveTrees")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Product")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SeasonId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TicketNumber")
+                        .HasColumnType("int");
+
+                    b.Property<double>("TotalOil")
+                        .HasColumnType("float");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("OliveTicket");
+                });
+
             modelBuilder.Entity("OliveFarmingAPI.Models.PhytosanitaryTreatment", b =>
                 {
                     b.Property<int>("Id")
@@ -1957,6 +2010,17 @@ namespace OliveFamingAPI.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("OliveFarmingAPI.Models.OliveTicket", b =>
+                {
+                    b.HasOne("OliveFarmingAPI.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("OliveFarmingAPI.Models.PhytosanitaryTreatment", b =>
