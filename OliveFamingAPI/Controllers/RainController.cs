@@ -22,8 +22,8 @@ public class RainController : ControllerBase
     }
 
     // findBySeason -> GET: /api/Rain/season
-    [HttpGet("season", Name = "FindBySeason")]
-    public async Task<ActionResult<List<RainLog>>> FindBySeason([FromQuery] string seasonName)
+    [HttpGet("season", Name = "RainFindBySeason")]
+    public async Task<ActionResult<List<RainLog>>> RainFindBySeason([FromQuery] string seasonName)
     {
         var userId = User.GetCurrentUserId();
         

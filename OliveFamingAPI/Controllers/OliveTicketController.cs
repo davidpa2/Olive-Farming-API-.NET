@@ -22,8 +22,8 @@ public class OliveTicketController : ControllerBase
     }
 
     // findBySeason -> GET: /api/OliveTicket/season
-    [HttpGet("season", Name = "FindBySeason")]
-    public async Task<ActionResult<List<OliveTicket>>> FindBySeason([FromQuery] string seasonName)
+    [HttpGet("season", Name = "OliveTicketFindBySeason")]
+    public async Task<ActionResult<List<OliveTicket>>> OliveTicketFindBySeason([FromQuery] string seasonName)
     {
         var userId = User.GetCurrentUserId();
         
@@ -62,6 +62,7 @@ public class OliveTicketController : ControllerBase
         // Mapping Season object
         var newLog = new OliveTicket
         {
+            TicketNumber = newLogDto.TicketNumber,
             Date = newLogDto.Date,
             SeasonId = season.Id,
             UserId = userId,
@@ -103,6 +104,7 @@ public class OliveTicketController : ControllerBase
         }
 
         // Mapping Season object
+        logToUpdate.TicketNumber = editLogDto.TicketNumber;
         logToUpdate.Date = editLogDto.Date;
         logToUpdate.Kilograms = editLogDto.Kilograms;
         logToUpdate.Product = editLogDto.Product;
@@ -117,7 +119,7 @@ public class OliveTicketController : ControllerBase
         // Save changes
         await _context.SaveChangesAsync();
 
-        return Ok("Se ha modificado un registro de lluvia");
+        return Ok("Se ha modificado un vale de aceituna");
     }
 
     // deleteOliveTicket -> DELETE: /api/OliveTicket/{id}
@@ -131,19 +133,19 @@ public class OliveTicketController : ControllerBase
 
         if (oliveTicket == null)
         {
-            return NotFound(new { errors = new[] { "No se ha encontrado un registro de lluvia con ese ID" } });
+            return NotFound(new { errors = new[] { "No se ha encontrado un Vale de Aceituna con ese ID" } });
         }
 
         // Remove rain log
         _context.OliveTicket.Remove(oliveTicket);
         await _context.SaveChangesAsync();
 
-        return Ok("Se ha eliminado el registro de lluvia");
+        return Ok("Se ha eliminado el Vale de Aceituna");
     }
 
     // seasonKilograms -> GET: /api/OliveTicket/seasonLiters
-    [HttpGet("seasonLiters", Name = "SeasonLiters")]
-    public async Task<ActionResult<SeasonKilogramsDTO>> SeasonLiters([FromQuery] string seasonName)
+    [HttpGet("seasonKilograms", Name = "SeasonKilograms")]
+    public async Task<ActionResult<SeasonKilogramsDTO>> SeasonKilograms([FromQuery] string seasonName)
     {
         var userId = User.GetCurrentUserId();
         
