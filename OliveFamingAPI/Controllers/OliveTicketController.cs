@@ -26,7 +26,7 @@ public class OliveTicketController : ControllerBase
     public async Task<ActionResult<List<OliveTicket>>> OliveTicketFindBySeason([FromQuery] string seasonName)
     {
         var userId = User.GetCurrentUserId();
-        
+
         var season = await _context.Seasons.FirstOrDefaultAsync(s => s.Name == seasonName);
         if (season == null)
         {
@@ -51,7 +51,7 @@ public class OliveTicketController : ControllerBase
     public async Task<ActionResult<string>> NewOliveTicket([FromBody] OliveTicketCreateDTO newLogDto)
     {
         var userId = User.GetCurrentUserId();
-        
+
         // Check if season exists
         var season = await _context.Seasons.FirstOrDefaultAsync(s => s.Name == newLogDto.SeasonName);
         if (season == null)
@@ -74,6 +74,8 @@ public class OliveTicketController : ControllerBase
             AcidityPercentage = newLogDto.AcidityPercentage,
             Grease = newLogDto.Grease,
             OliveTrees = newLogDto.OliveTrees,
+            Variety = string.IsNullOrWhiteSpace(newLogDto.Variety) ? "Picual" : newLogDto.Variety,
+            Description = newLogDto.Description,
         };
 
         // Save rain log
@@ -114,6 +116,8 @@ public class OliveTicketController : ControllerBase
         logToUpdate.AcidityPercentage = editLogDto.AcidityPercentage;
         logToUpdate.Grease = editLogDto.Grease;
         logToUpdate.OliveTrees = editLogDto.OliveTrees;
+        logToUpdate.Variety = string.IsNullOrWhiteSpace(editLogDto.Variety) ? "Picual" : editLogDto.Variety;
+        logToUpdate.Description = editLogDto.Description;
         logToUpdate.SeasonId = season.Id;
 
         // Save changes
@@ -148,7 +152,7 @@ public class OliveTicketController : ControllerBase
     public async Task<ActionResult<SeasonKilogramsDTO>> SeasonKilograms([FromQuery] string seasonName)
     {
         var userId = User.GetCurrentUserId();
-        
+
         var seasonExists = await _context.Seasons.FirstOrDefaultAsync(s => s.Name == seasonName);
         if (seasonExists == null)
         {

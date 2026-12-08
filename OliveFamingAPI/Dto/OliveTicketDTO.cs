@@ -12,6 +12,8 @@ public class OliveTicketCreateDTO
     public double AcidityPercentage { get; set; }
     public double Grease { get; set; }
     public int OliveTrees { get; set; }
+    public string Variety { get; set; } = "Picual";
+    public string? Description { get; set; }
     public required string SeasonName { get; set; }
 }
 
@@ -28,6 +30,8 @@ public class EditOliveTicketDTO
     public double AcidityPercentage { get; set; }
     public double Grease { get; set; }
     public int OliveTrees { get; set; }
+    public string Variety { get; set; } = "Picual";
+    public string? Description { get; set; }
     public required string SeasonName { get; set; }
 }
 

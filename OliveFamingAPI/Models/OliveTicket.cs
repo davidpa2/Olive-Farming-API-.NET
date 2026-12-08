@@ -18,6 +18,8 @@ public class OliveTicket
     public double AcidityPercentage { get; set; }
     public double Grease { get; set; }
     public int OliveTrees { get; set; }
+    public string Variety { get; set; } = "Picual";
+    public string? Description { get; set; }
 
     // Foreign key
     public int SeasonId { get; set; }
