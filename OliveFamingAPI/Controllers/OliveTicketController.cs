@@ -37,6 +37,7 @@ public class OliveTicketController : ControllerBase
         // Get oliveTickets by seasonId
         var oliveTickets = await _context.OliveTicket
             .Where(r => r.SeasonId == season.Id && r.UserId == userId)
+            .OrderBy(t => t.Date)
             .ToListAsync();
 
         if (!oliveTickets.Any())
