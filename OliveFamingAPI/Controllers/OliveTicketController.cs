@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OliveFarmingAPI.Data;
+using OliveFarmingAPI.Dto;
 using OliveFarmingAPI.DTOs;
 using OliveFarmingAPI.Models;
 using OliveFarmingAPI.Utils;
@@ -165,5 +166,32 @@ public class OliveTicketController : ControllerBase
             .SumAsync(r => r.Kilograms);
 
         return Ok(new SeasonKilogramsDTO { Kilograms = totalLiters });
+    }
+
+    // seasonsSummary -> GET: /api/OliveTicket/seasonsSummary
+    [HttpGet("seasonsSummary", Name = "OliveTicketSeasonsSummary")]
+    public async Task<ActionResult<List<SeasonSummaryDTO>>> SeasonsSummary()
+    {
+        var userId = User.GetCurrentUserId();
+
+        var summary = await _context.OliveTicket
+            .Where(t => t.UserId == userId)
+            .Join(
+                _context.Seasons,
+                ticket => ticket.SeasonId,
+                season => season.Id,
+                (ticket, season) => new { ticket, season.Name }
+            )
+            .GroupBy(x => x.Name)
+            .Select(g => new SeasonSummaryDTO
+            {
+                SeasonName = g.Key,
+                TotalKilograms = g.Sum(x => x.ticket.Kilograms),
+                TotalOil = Math.Round(g.Sum(x => x.ticket.TotalOil), 2)
+            })
+            .OrderBy(x => x.SeasonName)
+            .ToListAsync();
+
+        return Ok(summary);
     }
 }
