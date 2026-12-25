@@ -26,7 +26,7 @@ public class RainController : ControllerBase
     public async Task<ActionResult<List<RainLog>>> RainFindBySeason([FromQuery] string seasonName)
     {
         var userId = User.GetCurrentUserId();
-        
+
         var season = await _context.Seasons.FirstOrDefaultAsync(s => s.Name == seasonName);
         if (season == null)
         {
@@ -51,7 +51,7 @@ public class RainController : ControllerBase
     public async Task<ActionResult<string>> NewRainLog([FromBody] RainLogCreateDTO newLogDto)
     {
         var userId = User.GetCurrentUserId();
-        
+
         // Check if season exists
         var season = await _context.Seasons.FirstOrDefaultAsync(s => s.Name == newLogDto.SeasonName);
         if (season == null)
@@ -132,7 +132,7 @@ public class RainController : ControllerBase
     public async Task<ActionResult<SeasonLitersDTO>> SeasonLiters([FromQuery] string seasonName)
     {
         var userId = User.GetCurrentUserId();
-        
+
         var seasonExists = await _context.Seasons.FirstOrDefaultAsync(s => s.Name == seasonName);
         if (seasonExists == null)
         {
@@ -145,5 +145,31 @@ public class RainController : ControllerBase
             .SumAsync(r => r.Liters);
 
         return Ok(new SeasonLitersDTO { Liters = totalLiters });
+    }
+
+    // GET: /api/Rain/seasonsSummary
+    [HttpGet("seasonsSummary", Name = "RainSeasonsSummary")]
+    public async Task<ActionResult<List<RainSeasonSummaryDTO>>> SeasonsSummary()
+    {
+        var userId = User.GetCurrentUserId();
+
+        var summary = await _context.RainLogs
+            .Where(r => r.UserId == userId)
+            .Join(
+                _context.Seasons,
+                rain => rain.SeasonId,
+                season => season.Id,
+                (rain, season) => new { rain, season.Name }
+            )
+            .GroupBy(x => x.Name)
+            .Select(g => new RainSeasonSummaryDTO
+            {
+                SeasonName = g.Key,
+                TotalLiters = Math.Round(g.Sum(x => x.rain.Liters), 2)
+            })
+            .OrderBy(x => x.SeasonName)
+            .ToListAsync();
+
+        return Ok(summary);
     }
 }
